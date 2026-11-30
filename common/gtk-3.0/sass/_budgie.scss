@@ -22,7 +22,7 @@ $z-depth-4: rgba(0, 0, 0, 0.34);
 
   // used to indicate unread notifications
   .alert { color: $suggested_color; }
-  
+
   &:backdrop {
       color: white;
       background-color: $panel_bg;
@@ -159,7 +159,8 @@ $z-depth-4: rgba(0, 0, 0, 0.34);
   }
 }
 
-// budgie specific popover widgets
+// Style both Budgie Menu main layout and popovers the same
+.budgie-menu,
 .budgie-popover {
   border-style: none;
   border-width: 1px;
@@ -184,7 +185,7 @@ $z-depth-4: rgba(0, 0, 0, 0.34);
     &:hover { box-shadow: none; }
   }
 
-  &:not(.budgie-menu) button.flat:not(.image-button) {
+  button.flat:not(.image-button) {
     min-height: $menuitem_size;
     padding: 0 8px;
     color: $fg_color;
@@ -192,10 +193,9 @@ $z-depth-4: rgba(0, 0, 0, 0.34);
 
     &:disabled { color: $insensitive_fg_color; }
   }
+}
 
-  &.budgie-menu {
-    .container { padding: 0; }
-  }
+.budgie-popover {
 
   &.user-menu {
     .container { padding: 8px; }
@@ -233,6 +233,44 @@ $z-depth-4: rgba(0, 0, 0, 0.34);
     separator { margin: 4px 0; }
 
     flowboxchild { padding: 0; }
+  }
+}
+
+// budgie-menu-window is a transparent container that houses the menu and arrow
+.budgie-menu-window {
+  background-color: transparent;
+
+  // The main content of budgie menu is the budgie-menu class
+  .budgie-menu {
+    padding: 0;
+    background-color: $base_color;
+
+    .container { padding: 0; }
+
+    scrollbar,
+    entry.search { background-color: transparent; }
+
+    entry.search {
+      border-style: none;
+      border-bottom: 1px solid $borders_color;
+      border-radius: 1px;
+      box-shadow: none;
+      font-size: 120%;
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+
+    button.flat:not(.image-button) {
+      min-height: 32px;
+      padding: 0 8px;
+      border-radius: 0;
+    }
+  }
+
+  .budgie-menu-arrow { color: $base_color; }
+
+  .budgie-menu-overlay {
+    background-color: $base_color;
   }
 }
 
@@ -330,7 +368,7 @@ button.budgie-menu-launcher {
   // padding: 0 2px;
   color: white;
   border: none;
-  
+
   &:hover {
       background-color: transparentize($fg_color, 0.6);
       border: none;
@@ -356,7 +394,7 @@ popover.background.user-menu {
 button.raven-trigger {
     color: white;
     border: none;
-    
+
     &:hover {
       background-color: transparentize($fg_color, 0.6);
       border: none;
